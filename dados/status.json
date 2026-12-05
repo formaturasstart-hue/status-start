@@ -1,6 +1,6 @@
 {
   "inicio": "2026-10-19T00:59:48.644Z",
-  "ultima_verificacao": "2026-12-05T21:55:19.379Z",
+  "ultima_verificacao": "2026-12-05T22:00:31.934Z",
   "estado": {
     "galeria": "ok",
     "site": "ok",
@@ -9,7 +9,7 @@
     "banco": "ok",
     "emails": "ok",
     "entregador": "ok",
-    "atas": "ok",
+    "atas": "fora",
     "separador": "ok",
     "vitrine": "ok"
   },
@@ -487,14 +487,15 @@
       "inicio": "2026-12-01T00:20:25.230Z",
       "fim": "2026-12-01T12:10:24.921Z",
       "motivo": "Erro no servidor (503)"
-    }
-  ],
-  "suspeitas": {
-    "atas": {
-      "desde": "2026-12-05T21:55:19.379Z",
+    },
+    {
+      "servico": "atas",
+      "inicio": "2026-12-05T21:55:19.379Z",
+      "fim": null,
       "motivo": "Erro no servidor (503)"
     }
-  },
+  ],
+  "suspeitas": {},
   "oscilacoes": [
     {
       "servico": "entregador",
