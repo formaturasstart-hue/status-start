@@ -1,6 +1,6 @@
 {
   "inicio": "2026-10-19T00:59:48.644Z",
-  "ultima_verificacao": "2026-12-06T18:15:22.926Z",
+  "ultima_verificacao": "2026-12-06T18:50:22.862Z",
   "estado": {
     "galeria": "ok",
     "site": "ok",
@@ -9,7 +9,7 @@
     "banco": "ok",
     "emails": "ok",
     "entregador": "ok",
-    "atas": "fora",
+    "atas": "ok",
     "separador": "ok",
     "vitrine": "ok"
   },
@@ -491,7 +491,7 @@
     {
       "servico": "atas",
       "inicio": "2026-12-05T21:55:19.379Z",
-      "fim": null,
+      "fim": "2026-12-06T18:50:22.862Z",
       "motivo": "Erro no servidor (503)"
     }
   ],
