@@ -1,6 +1,6 @@
 {
   "inicio": "2026-10-19T00:59:48.644Z",
-  "ultima_verificacao": "2026-12-08T19:55:18.485Z",
+  "ultima_verificacao": "2026-12-08T20:00:37.858Z",
   "estado": {
     "galeria": "ok",
     "site": "ok",
@@ -495,12 +495,7 @@
       "motivo": "Erro no servidor (503)"
     }
   ],
-  "suspeitas": {
-    "galeria": {
-      "desde": "2026-12-08T19:55:18.485Z",
-      "motivo": "Erro no servidor (503)"
-    }
-  },
+  "suspeitas": {},
   "oscilacoes": [
     {
       "servico": "entregador",
@@ -615,6 +610,11 @@
     {
       "servico": "entregador",
       "em": "2026-12-08T14:20:29.636Z",
+      "motivo": "Erro no servidor (503)"
+    },
+    {
+      "servico": "galeria",
+      "em": "2026-12-08T19:55:18.485Z",
       "motivo": "Erro no servidor (503)"
     }
   ]
