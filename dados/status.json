@@ -1,6 +1,6 @@
 {
   "inicio": "2026-10-19T00:59:48.644Z",
-  "ultima_verificacao": "2026-12-08T11:00:40.905Z",
+  "ultima_verificacao": "2026-12-08T11:25:20.628Z",
   "estado": {
     "galeria": "ok",
     "site": "ok",
@@ -497,11 +497,6 @@
   ],
   "suspeitas": {},
   "oscilacoes": [
-    {
-      "servico": "entregador",
-      "em": "2026-12-01T11:20:31.417Z",
-      "motivo": "Sem resposta: tempo esgotado na conexão (UND_ERR_CONNECT_TIMEOUT)"
-    },
     {
       "servico": "galeria",
       "em": "2026-12-01T13:25:21.260Z",
