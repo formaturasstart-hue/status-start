@@ -1,6 +1,6 @@
 {
   "inicio": "2026-10-19T00:59:48.644Z",
-  "ultima_verificacao": "2026-12-14T04:50:24.729Z",
+  "ultima_verificacao": "2026-12-14T04:55:18.082Z",
   "estado": {
     "galeria": "ok",
     "site": "ok",
@@ -645,12 +645,7 @@
       "motivo": "Erro no servidor (503)"
     }
   ],
-  "suspeitas": {
-    "entregador": {
-      "desde": "2026-12-14T04:50:24.729Z",
-      "motivo": "Sem resposta: tempo esgotado na conexão (UND_ERR_CONNECT_TIMEOUT)"
-    }
-  },
+  "suspeitas": {},
   "oscilacoes": [
     {
       "servico": "entregador",
@@ -1810,6 +1805,11 @@
     {
       "servico": "atas",
       "em": "2026-12-14T03:55:20.778Z",
+      "motivo": "Sem resposta: tempo esgotado na conexão (UND_ERR_CONNECT_TIMEOUT)"
+    },
+    {
+      "servico": "entregador",
+      "em": "2026-12-14T04:50:24.729Z",
       "motivo": "Sem resposta: tempo esgotado na conexão (UND_ERR_CONNECT_TIMEOUT)"
     }
   ]
