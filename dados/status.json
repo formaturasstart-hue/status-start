@@ -1,6 +1,6 @@
 {
   "inicio": "2026-10-19T00:59:48.644Z",
-  "ultima_verificacao": "2026-12-14T12:05:25.462Z",
+  "ultima_verificacao": "2026-12-14T12:10:23.643Z",
   "estado": {
     "galeria": "ok",
     "site": "ok",
@@ -8,8 +8,8 @@
     "escolha": "ok",
     "banco": "ok",
     "emails": "ok",
-    "entregador": "fora",
-    "atas": "fora",
+    "entregador": "ok",
+    "atas": "ok",
     "separador": "ok",
     "vitrine": "ok"
   },
@@ -659,13 +659,13 @@
     {
       "servico": "entregador",
       "inicio": "2026-12-14T12:00:41.803Z",
-      "fim": null,
+      "fim": "2026-12-14T12:10:23.643Z",
       "motivo": "Sem resposta: tempo esgotado na conexão (UND_ERR_CONNECT_TIMEOUT)"
     },
     {
       "servico": "atas",
       "inicio": "2026-12-14T12:00:41.803Z",
-      "fim": null,
+      "fim": "2026-12-14T12:10:23.643Z",
       "motivo": "Sem resposta: tempo esgotado na conexão (UND_ERR_CONNECT_TIMEOUT)"
     }
   ],
