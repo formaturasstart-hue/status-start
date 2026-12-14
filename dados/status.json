@@ -1,6 +1,6 @@
 {
   "inicio": "2026-10-19T00:59:48.644Z",
-  "ultima_verificacao": "2026-12-14T04:00:32.641Z",
+  "ultima_verificacao": "2026-12-14T04:40:23.094Z",
   "estado": {
     "galeria": "ok",
     "site": "ok",
@@ -639,7 +639,12 @@
       "motivo": "Sem resposta: tempo esgotado na conexão (UND_ERR_CONNECT_TIMEOUT)"
     }
   ],
-  "suspeitas": {},
+  "suspeitas": {
+    "atas": {
+      "desde": "2026-12-14T04:40:23.094Z",
+      "motivo": "Erro no servidor (503)"
+    }
+  },
   "oscilacoes": [
     {
       "servico": "entregador",
