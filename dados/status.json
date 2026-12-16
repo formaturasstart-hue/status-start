@@ -1,6 +1,6 @@
 {
   "inicio": "2026-10-19T00:59:48.644Z",
-  "ultima_verificacao": "2026-12-16T16:40:27.967Z",
+  "ultima_verificacao": "2026-12-16T16:45:25.563Z",
   "estado": {
     "galeria": "ok",
     "site": "ok",
@@ -731,16 +731,6 @@
   ],
   "suspeitas": {},
   "oscilacoes": [
-    {
-      "servico": "galeria",
-      "em": "2026-12-09T16:45:24.542Z",
-      "motivo": "Erro no servidor (503)"
-    },
-    {
-      "servico": "fotos",
-      "em": "2026-12-09T16:45:24.542Z",
-      "motivo": "Erro no servidor (503)"
-    },
     {
       "servico": "entregador",
       "em": "2026-12-10T00:05:25.369Z",
