@@ -1,6 +1,6 @@
 {
   "inicio": "2026-10-19T00:59:48.644Z",
-  "ultima_verificacao": "2026-12-16T18:30:27.735Z",
+  "ultima_verificacao": "2026-12-16T18:35:21.201Z",
   "estado": {
     "galeria": "ok",
     "site": "ok",
@@ -741,16 +741,7 @@
       "motivo": "Sem resposta: tempo esgotado na conexão (UND_ERR_CONNECT_TIMEOUT)"
     }
   ],
-  "suspeitas": {
-    "galeria": {
-      "desde": "2026-12-16T18:30:27.735Z",
-      "motivo": "Erro no servidor (503)"
-    },
-    "fotos": {
-      "desde": "2026-12-16T18:30:27.735Z",
-      "motivo": "Erro no servidor (503)"
-    }
-  },
+  "suspeitas": {},
   "oscilacoes": [
     {
       "servico": "entregador",
@@ -2471,6 +2462,16 @@
       "servico": "atas",
       "em": "2026-12-16T17:45:31.452Z",
       "motivo": "Sem resposta: tempo esgotado na conexão (UND_ERR_CONNECT_TIMEOUT)"
+    },
+    {
+      "servico": "galeria",
+      "em": "2026-12-16T18:30:27.735Z",
+      "motivo": "Erro no servidor (503)"
+    },
+    {
+      "servico": "fotos",
+      "em": "2026-12-16T18:30:27.735Z",
+      "motivo": "Erro no servidor (503)"
     }
   ]
 }
