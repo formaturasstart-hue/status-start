@@ -1,8 +1,8 @@
 {
-  "em": "2026-12-16T11:00:39.414Z",
-  "livre_gb": 18.4,
+  "em": "2026-12-16T12:00:39.914Z",
+  "livre_gb": 18.35,
   "total_gb": 102.89,
-  "cache_gb": 56.66,
+  "cache_gb": 56.69,
   "limite_gb": 60,
   "vitrine_gb": 4.44,
   "alerta": "ok",
@@ -147,9 +147,9 @@
     },
     {
       "dia": "2026-12-16",
-      "cache_gb": 56.66,
+      "cache_gb": 56.69,
       "vitrine_gb": 4.44,
-      "livre_gb": 18.4
+      "livre_gb": 18.35
     }
   ]
 }
