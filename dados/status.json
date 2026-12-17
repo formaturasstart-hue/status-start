@@ -1,6 +1,6 @@
 {
   "inicio": "2026-10-19T00:59:48.644Z",
-  "ultima_verificacao": "2026-12-17T16:05:41.928Z",
+  "ultima_verificacao": "2026-12-17T16:10:29.435Z",
   "estado": {
     "galeria": "ok",
     "site": "ok",
@@ -8,8 +8,8 @@
     "escolha": "ok",
     "banco": "ok",
     "emails": "ok",
-    "entregador": "ok",
-    "atas": "ok",
+    "entregador": "fora",
+    "atas": "fora",
     "separador": "ok",
     "vitrine": "ok"
   },
@@ -811,16 +811,28 @@
       "inicio": "2026-12-17T15:40:38.766Z",
       "fim": "2026-12-17T15:50:22.861Z",
       "motivo": "Sem resposta: tempo esgotado na conexão (UND_ERR_CONNECT_TIMEOUT)"
+    },
+    {
+      "servico": "entregador",
+      "inicio": "2026-12-17T16:05:41.928Z",
+      "fim": null,
+      "motivo": "Sem resposta: tempo esgotado na conexão (UND_ERR_CONNECT_TIMEOUT)"
+    },
+    {
+      "servico": "atas",
+      "inicio": "2026-12-17T16:05:41.928Z",
+      "fim": null,
+      "motivo": "Sem resposta: tempo esgotado na conexão (UND_ERR_CONNECT_TIMEOUT)"
     }
   ],
   "suspeitas": {
-    "entregador": {
-      "desde": "2026-12-17T16:05:41.928Z",
-      "motivo": "Sem resposta: tempo esgotado na conexão (UND_ERR_CONNECT_TIMEOUT)"
+    "galeria": {
+      "desde": "2026-12-17T16:10:29.435Z",
+      "motivo": "Erro no servidor (503)"
     },
-    "atas": {
-      "desde": "2026-12-17T16:05:41.928Z",
-      "motivo": "Sem resposta: tempo esgotado na conexão (UND_ERR_CONNECT_TIMEOUT)"
+    "fotos": {
+      "desde": "2026-12-17T16:10:29.435Z",
+      "motivo": "Erro no servidor (503)"
     }
   },
   "oscilacoes": [
