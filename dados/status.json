@@ -1,6 +1,6 @@
 {
   "inicio": "2026-10-19T00:59:48.644Z",
-  "ultima_verificacao": "2026-12-17T10:50:26.382Z",
+  "ultima_verificacao": "2026-12-17T10:55:21.356Z",
   "estado": {
     "galeria": "ok",
     "site": "ok",
@@ -8,8 +8,8 @@
     "escolha": "ok",
     "banco": "ok",
     "emails": "ok",
-    "entregador": "ok",
-    "atas": "ok",
+    "entregador": "fora",
+    "atas": "fora",
     "separador": "ok",
     "vitrine": "ok"
   },
@@ -787,29 +787,22 @@
       "inicio": "2026-12-17T08:00:37.593Z",
       "fim": "2026-12-17T08:10:22.907Z",
       "motivo": "Sem resposta: tempo esgotado na conexão (UND_ERR_CONNECT_TIMEOUT)"
-    }
-  ],
-  "suspeitas": {
-    "entregador": {
-      "desde": "2026-12-17T10:50:26.382Z",
-      "motivo": "Sem resposta: tempo esgotado na conexão (UND_ERR_CONNECT_TIMEOUT)"
     },
-    "atas": {
-      "desde": "2026-12-17T10:50:26.382Z",
-      "motivo": "Sem resposta: tempo esgotado na conexão (UND_ERR_CONNECT_TIMEOUT)"
-    }
-  },
-  "oscilacoes": [
     {
       "servico": "entregador",
-      "em": "2026-12-10T10:55:26.493Z",
+      "inicio": "2026-12-17T10:50:26.382Z",
+      "fim": null,
       "motivo": "Sem resposta: tempo esgotado na conexão (UND_ERR_CONNECT_TIMEOUT)"
     },
     {
       "servico": "atas",
-      "em": "2026-12-10T10:55:26.493Z",
+      "inicio": "2026-12-17T10:50:26.382Z",
+      "fim": null,
       "motivo": "Sem resposta: tempo esgotado na conexão (UND_ERR_CONNECT_TIMEOUT)"
-    },
+    }
+  ],
+  "suspeitas": {},
+  "oscilacoes": [
     {
       "servico": "entregador",
       "em": "2026-12-10T11:30:30.665Z",
