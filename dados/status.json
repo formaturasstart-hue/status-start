@@ -1,6 +1,6 @@
 {
   "inicio": "2026-10-19T00:59:48.644Z",
-  "ultima_verificacao": "2026-12-21T14:35:23.469Z",
+  "ultima_verificacao": "2026-12-21T15:05:27.360Z",
   "estado": {
     "galeria": "ok",
     "site": "ok",
@@ -1199,31 +1199,6 @@
   ],
   "suspeitas": {},
   "oscilacoes": [
-    {
-      "servico": "galeria",
-      "em": "2026-12-14T15:05:19.787Z",
-      "motivo": "Erro no servidor (503)"
-    },
-    {
-      "servico": "escolha",
-      "em": "2026-12-14T15:05:19.787Z",
-      "motivo": "Erro no servidor (503)"
-    },
-    {
-      "servico": "banco",
-      "em": "2026-12-14T15:05:19.787Z",
-      "motivo": "Erro no servidor (503)"
-    },
-    {
-      "servico": "separador",
-      "em": "2026-12-14T15:05:19.787Z",
-      "motivo": "Erro no servidor (503)"
-    },
-    {
-      "servico": "vitrine",
-      "em": "2026-12-14T15:05:19.787Z",
-      "motivo": "Erro no servidor (503)"
-    },
     {
       "servico": "entregador",
       "em": "2026-12-14T16:00:39.035Z",
