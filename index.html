@@ -216,7 +216,7 @@ footer { margin-top: 40px; display: flex; justify-content: space-between; flex-w
     const janela0 = Math.max(inicio, hoje0 - (DIAS - 1) * DIA);
 
     CONFIG.servicos.forEach((s) => {
-      const downs = (dados.incidentes || []).filter((i) => i.servico === s.slug).map((i) => ({ ini: t(i.inicio), fim: i.fim ? t(i.fim) : agora, aberto: !i.fim, motivo: i.motivo || "Sem resposta do servidor" }));
+      const downs = (dados.incidentes || []).filter((i) => i.servico === s.slug && !i.so_rota).map((i) => ({ ini: t(i.inicio), fim: i.fim ? t(i.fim) : agora, aberto: !i.fim, motivo: i.motivo || "Sem resposta do servidor" }));
       const barras = [];
       let segTotal = 0;
       for (let d = DIAS - 1; d >= 0; d--) {

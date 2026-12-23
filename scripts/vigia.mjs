@@ -7,6 +7,11 @@
 // reiniciou). Agora: (1) um serviço só é dado como FORA depois de falhar em DUAS rodadas seguidas
 // (10 min) — a primeira falha fica como "suspeita" e não manda e-mail; (2) o motivo registra o tipo
 // do erro (DNS, conexão recusada, conexão caiu, tempo esgotado) para diagnóstico.
+//
+// 22/12/2026 — alarmes falsos de novo (97 desde outubro): o entregador e o Atas eram testados direto dos EUA, e só essa rota
+// falhava; na mesma hora, a Vercel em São Paulo falava com a mesma VPS sem problema. Agora os dois são testados por São
+// Paulo (/api/saude do Start Álbuns) e só contam como FORA se falharem por São Paulo E direto. A falha só da rota dos EUA
+// fica em "rota_eua" (7 dias, sem e-mail), que é a prova para o suporte da Hostinger.
 import { readFile, writeFile } from "node:fs/promises";
 
 const SITE = process.env.VIGIA_SITE || "https://albuns.startfotos.com.br";
@@ -21,10 +26,10 @@ export const SERVICOS = [
 ];
 // Entregador de fotos na VPS (19/10/2026): só é vigiado quando a variável VIGIA_ENTREGADOR
 // (Settings → Secrets and variables → Actions → Variables) tem o endereço, ex.: https://fotos.startfotos.com.br
-if (process.env.VIGIA_ENTREGADOR) SERVICOS.push({ slug: "entregador", nome: "Entregador de fotos (VPS)", url: `${process.env.VIGIA_ENTREGADOR.replace(/\/+$/, "")}/saude` });
+if (process.env.VIGIA_ENTREGADOR) SERVICOS.push({ slug: "entregador", nome: "Entregador de fotos (VPS)", porSP: "entregador", url: `${process.env.VIGIA_ENTREGADOR.replace(/\/+$/, "")}/saude` });
 // Start Atas — monitor dos grupos de WhatsApp das turmas (21/10/2026). Vigiado quando a variável VIGIA_ATAS tem o endereço,
 // ex.: https://atas.startfotos.com.br — o /saude responde 503 quando o WhatsApp desconecta, então o alerta avisa isso também.
-if (process.env.VIGIA_ATAS) SERVICOS.push({ slug: "atas", nome: "Monitor dos grupos (WhatsApp)", url: `${process.env.VIGIA_ATAS.replace(/\/+$/, "")}/saude` });
+if (process.env.VIGIA_ATAS) SERVICOS.push({ slug: "atas", nome: "Monitor dos grupos (WhatsApp)", porSP: "atas", url: `${process.env.VIGIA_ATAS.replace(/\/+$/, "")}/saude` });
 // Entregas (13/11/2026): o separador da VPS (lê as fotos e reconhece os rostos) e a vitrine (miniaturas com logo).
 // O Start Álbuns responde por eles em /api/saude. Enquanto a versão dele não tiver esses testes (resposta 400),
 // o vigia simplesmente pula — não vira queda nem e-mail.
@@ -129,7 +134,15 @@ async function saudeDeUmaVez() {
 }
 const deUmaVez = await saudeDeUmaVez();
 const prefixo = `${SITE}/api/saude?s=`;
+/** Serviço da VPS: primeiro por São Paulo; só se lá falhar (ou o site não souber responder) testa direto daqui. */
+async function testarPelaVercel(s) {
+  if (deUmaVez?.[s.porSP]?.ok === true) return { ok: true, sp: true };
+  const sp = await testar({ url: `${SITE}/api/saude?s=${s.porSP}` });
+  if (sp.ok) return { ok: true, sp: true };
+  return testar(s);
+}
 async function testarServico(s) {
+  if (s.porSP) return testarPelaVercel(s);
   const nome = s.url.startsWith(prefixo) ? s.url.slice(prefixo.length) : null;
   const pronto = nome && deUmaVez ? deUmaVez[nome] : null;
   if (pronto && pronto.ok === true) return { ok: true };
@@ -137,6 +150,33 @@ async function testarServico(s) {
   return testar(s); // falhou ou não veio: confirma do jeito antigo antes de dar como queda
 }
 const resultados = await Promise.all(SERVICOS.map(async (s) => [s, await testarServico(s)]));
+
+// Diagnóstico da rota EUA → VPS: uma tentativa direta, sem e-mail e sem contar como queda.
+dados.rota_eua ??= [];
+const ent = resultados.find(([s, r]) => s.slug === "entregador" && r.ok && r.sp)?.[0];
+if (ent) {
+  try {
+    await fetch(ent.url, { signal: AbortSignal.timeout(12_000), headers: { "User-Agent": "vigia-start" } });
+  } catch (e) {
+    dados.rota_eua.push({ em: agora, motivo: motivoDoErro(e) });
+    mudou = true;
+    console.log(`[vigia] rota EUA → VPS falhou (${motivoDoErro(e)}); por São Paulo está no ar`);
+  }
+}
+const limiteRota = Date.now() - 7 * 86400_000;
+dados.rota_eua = dados.rota_eua.filter((o) => Date.parse(o.em) > limiteRota);
+
+// Histórico antigo: queda do entregador/Atas "sem resposta" sem que "Fotos" ou "Galeria" (testados por São Paulo, na mesma
+// VPS) falhassem na mesma hora foi só a rota dos EUA. Fica marcada ("so_rota") e a página não conta como queda.
+if (!dados.historico_revisado) {
+  const prova = dados.incidentes.filter((i) => i.servico === "fotos" || i.servico === "galeria");
+  for (const i of dados.incidentes) {
+    if (!["entregador", "atas"].includes(i.servico) || !i.fim || !/^Sem resposta/.test(i.motivo ?? "")) continue;
+    if (!prova.some((p) => p.inicio <= i.fim && (p.fim ?? agora) >= i.inicio)) i.so_rota = true;
+  }
+  dados.historico_revisado = agora;
+  mudou = true;
+}
 const foraAgora = resultados.filter(([, r]) => !r.ok).map(([s]) => s.nome);
 for (const [s, r] of resultados) {
   if (r.pular) continue; // serviço ainda não publicado do outro lado
