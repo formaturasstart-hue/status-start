@@ -1,6 +1,6 @@
 {
   "inicio": "2026-10-19T00:59:48.644Z",
-  "ultima_verificacao": "2026-12-23T22:00:46.494Z",
+  "ultima_verificacao": "2026-12-23T22:55:22.635Z",
   "estado": {
     "galeria": "ok",
     "site": "ok",
@@ -1545,16 +1545,6 @@
   ],
   "suspeitas": {},
   "oscilacoes": [
-    {
-      "servico": "entregador",
-      "em": "2026-12-16T22:55:23.324Z",
-      "motivo": "Sem resposta: tempo esgotado na conexão (UND_ERR_CONNECT_TIMEOUT)"
-    },
-    {
-      "servico": "atas",
-      "em": "2026-12-16T22:55:23.324Z",
-      "motivo": "Sem resposta: tempo esgotado na conexão (UND_ERR_CONNECT_TIMEOUT)"
-    },
     {
       "servico": "entregador",
       "em": "2026-12-16T23:15:28.225Z",
