@@ -1,6 +1,6 @@
 {
   "inicio": "2026-10-19T00:59:48.644Z",
-  "ultima_verificacao": "2026-12-30T17:55:32.414Z",
+  "ultima_verificacao": "2026-12-30T18:55:24.736Z",
   "estado": {
     "galeria": "ok",
     "site": "ok",
@@ -1552,10 +1552,6 @@
     }
   ],
   "rota_eua": [
-    {
-      "em": "2026-12-23T18:05:31.517Z",
-      "motivo": "Sem resposta: tempo esgotado na conexão (UND_ERR_CONNECT_TIMEOUT)"
-    },
     {
       "em": "2026-12-23T20:05:35.874Z",
       "motivo": "Sem resposta: tempo esgotado na conexão (UND_ERR_CONNECT_TIMEOUT)"
